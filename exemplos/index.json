@@ -1,0 +1,12 @@
+[
+  { "arquivo": "ola.jab", "titulo": "👋 Olá, Jabuti" },
+  { "arquivo": "arvore.jab", "titulo": "🌳 Árvore fractal" },
+  { "arquivo": "espiral.jab", "titulo": "🌈 Espiral arco-íris" },
+  { "arquivo": "floco.jab", "titulo": "❄️ Floco de Koch" },
+  { "arquivo": "flor.jab", "titulo": "🌸 Mandala" },
+  { "arquivo": "mandelbrot.jab", "titulo": "🌀 Mandelbrot em texto" },
+  { "arquivo": "fibonacci.jab", "titulo": "🔢 Fibonacci + memorização" },
+  { "arquivo": "quicksort.jab", "titulo": "⚡ Quicksort + busca binária" },
+  { "arquivo": "hanoi.jab", "titulo": "🗼 Torre de Hanói" },
+  { "arquivo": "dicionarios.jab", "titulo": "📊 Dicionários" }
+]

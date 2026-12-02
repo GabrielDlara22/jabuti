@@ -1,0 +1,25 @@
+# 🌳 Árvore fractal com a tartaruga gráfica
+# Cada galho se divide em dois galhos menores — recursão desenhando!
+
+fundo("#0b1020")
+levante()
+va(0, -260)
+abaixe()
+
+funcao galho(tamanho, profundidade) {
+  se profundidade == 0 { retorne }
+  espessura(profundidade * 1.4)
+  cor(arcoiris(profundidade * 3 + 10))
+  frente(tamanho)
+  esquerda(25)
+  galho(tamanho * 0.75, profundidade - 1)
+  direita(50)
+  galho(tamanho * 0.75, profundidade - 1)
+  esquerda(25)
+  levante()
+  tras(tamanho)
+  abaixe()
+}
+
+galho(130, 10)
+escreva("Árvore com {2 ** 10 - 1} galhos desenhada! 🌳")

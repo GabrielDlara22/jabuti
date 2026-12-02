@@ -1,0 +1,33 @@
+# Quicksort funcional + busca binária
+
+funcao quicksort(lista) {
+  se tamanho(lista) <= 1 { retorne lista }
+  var pivo = lista[0]
+  var resto = fatie(lista, 1)
+  var menores = resto.filtre(x => x < pivo)
+  var maiores = resto.filtre(x => x >= pivo)
+  retorne quicksort(menores) + [pivo] + quicksort(maiores)
+}
+
+funcao busca_binaria(lista, alvo) {
+  var ini = 0
+  var fim = tamanho(lista) - 1
+  var passos = 0
+  enquanto ini <= fim {
+    passos += 1
+    var meio = piso((ini + fim) / 2)
+    se lista[meio] == alvo { retorne { posicao: meio, passos } }
+    senao se lista[meio] < alvo { ini = meio + 1 }
+    senao { fim = meio - 1 }
+  }
+  retorne { posicao: -1, passos }
+}
+
+var bagunca = intervalo(20).mapeie(_ => aleatorio(1, 99))
+escreva("Original:  ", bagunca)
+var ordenada = quicksort(bagunca)
+escreva("Ordenada:  ", ordenada)
+escreva("Confere?   ", ordenada == ordene(bagunca))
+
+var alvo = escolha(ordenada)
+escreva("Buscando {alvo}:", busca_binaria(ordenada, alvo))

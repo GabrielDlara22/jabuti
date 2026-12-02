@@ -1,0 +1,28 @@
+# Fibonacci: recursivo vs. com memorização
+
+funcao fib(n) {
+  se n < 2 { retorne n }
+  retorne fib(n - 1) + fib(n - 2)
+}
+
+# Memorização com closure: a função "lembra" dos resultados
+funcao memorizar(f) {
+  var cache = {}
+  retorne (n) => {
+    se nao contem(cache, n) { cache[n] = f(n) }
+    retorne cache[n]
+  }
+}
+
+var fibRapido = memorizar(n => {
+  se n < 2 { retorne n }
+  retorne fibRapido(n - 1) + fibRapido(n - 2)
+})
+
+var inicio = tempo()
+escreva("fib(22) recursivo =", fib(22), "em", tempo() - inicio, "ms")
+
+inicio = tempo()
+escreva("fib(70) memorizado =", fibRapido(70), "em", tempo() - inicio, "ms")
+
+escreva("Primeiros 15:", intervalo(15).mapeie(fibRapido))

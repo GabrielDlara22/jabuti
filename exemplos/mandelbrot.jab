@@ -1,0 +1,25 @@
+# Conjunto de Mandelbrot desenhado com caracteres 🌀
+# Números complexos na mão: z = z² + c
+
+var paleta = divida(" .:-=+*#%@", "")
+var largura = 70
+var altura = 28
+
+para linha de 0 ate altura - 1 {
+  var texto_linha = ""
+  para coluna de 0 ate largura - 1 {
+    var cr = -2.2 + coluna * 3.0 / largura
+    var ci = -1.2 + linha * 2.4 / altura
+    var zr = 0
+    var zi = 0
+    var n = 0
+    enquanto zr * zr + zi * zi < 4 e n < 30 {
+      var tmp = zr * zr - zi * zi + cr
+      zi = 2 * zr * zi + ci
+      zr = tmp
+      n += 1
+    }
+    texto_linha += paleta[piso(n / 30 * (tamanho(paleta) - 1))]
+  }
+  escreva(texto_linha)
+}

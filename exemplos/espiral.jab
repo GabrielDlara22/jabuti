@@ -1,0 +1,11 @@
+# 🌈 Espiral arco-íris
+
+fundo("#05030f")
+espessura(2)
+
+para i de 0 ate 360 {
+  cor(arcoiris(i))
+  frente(i * 0.9)
+  direita(59)
+}
+escreva("Espiral pronta! Mude o ângulo (59) e veja o que acontece.")

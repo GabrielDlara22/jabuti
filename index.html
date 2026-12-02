@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jabuti 🐢 — linguagem de programação em português</title>
+  <meta name="description" content="Uma linguagem de programação em português feita do zero: lexer, parser, interpretador, tartaruga gráfica e playground no navegador." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="icon.svg" alt="" width="30" height="30" />
+      <span><strong>Jabuti</strong><small>linguagem de programação em português</small></span>
+    </a>
+    <select id="examples" aria-label="Exemplos"><option value="">📂 Exemplos…</option></select>
+    <div class="spacer"></div>
+    <button id="share" class="btn ghost" title="Copiar link com o código">🔗 Compartilhar</button>
+    <button id="stop" class="btn danger" hidden>■ Parar</button>
+    <button id="run" class="btn run" title="Ctrl+Enter">▶ Executar <kbd>Ctrl ↵</kbd></button>
+  </header>
+
+  <main class="layout">
+    <section class="left">
+      <div class="panel editor-panel">
+        <div class="panel-head">
+          <span class="file">📝 programa.jab</span>
+          <span class="cursor" id="cursor">Ln 1, Col 1</span>
+        </div>
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter" aria-hidden="true"></div>
+          <div class="code-area">
+            <pre class="highlight" id="highlight" aria-hidden="true"></pre>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor de código"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel console-panel">
+        <div class="panel-head">
+          <span>⌨️ Saída</span>
+          <span class="status" id="status">pronto</span>
+          <button class="icon-btn" id="clear-console" title="Limpar saída">⌫</button>
+        </div>
+        <pre class="console" id="console" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <section class="right panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="canvas">🐢 Tela</button>
+        <button role="tab" class="tab" data-tab="ast">🌳 Árvore sintática</button>
+        <button role="tab" class="tab" data-tab="docs">📚 Referência</button>
+      </div>
+
+      <div class="tab-body" data-body="canvas">
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="600" height="600"></canvas>
+          <canvas id="sprite" width="600" height="600"></canvas>
+        </div>
+        <div class="canvas-tools">
+          <label>Velocidade
+            <select id="speed">
+              <option value="8">🐢 Lenta</option>
+              <option value="60" selected>🐇 Rápida</option>
+              <option value="0">⚡ Instantânea</option>
+            </select>
+          </label>
+          <span class="muted" id="draw-info"></span>
+          <button class="btn ghost small" id="save-png">⬇️ PNG</button>
+        </div>
+      </div>
+
+      <div class="tab-body" data-body="ast" hidden>
+        <p class="muted small-text">Como o parser enxerga o seu código. Rode o programa para atualizar. Clique nos nós para expandir.</p>
+        <div id="ast" class="ast"></div>
+      </div>
+
+      <div class="tab-body docs" data-body="docs" hidden>
+        <div id="docs"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

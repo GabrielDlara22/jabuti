@@ -1,0 +1,27 @@
+# Bem-vindo ao Jabuti 🐢
+# Uma linguagem de programação em português, feita do zero.
+# Aperte Ctrl+Enter (ou o botão Executar) para rodar!
+
+var nome = "mundo"
+escreva("Olá, {nome}!")
+
+# Variáveis, listas e dicionários
+var linguagens = ["Jabuti", "Python", "JavaScript"]
+var dev = { nome: "Ana", nivel: 7, favorita: linguagens[0] }
+escreva("{dev.nome} está no nível {dev.nivel} e ama {dev.favorita}")
+
+# Funções e laços
+funcao saudacao(pessoa) {
+  retorne "Oi, " + pessoa + "!"
+}
+
+para i de 1 ate 3 {
+  escreva(i, "→", saudacao("dev {i}"))
+}
+
+# Funções de alta ordem com lambdas
+var numeros = intervalo(1, 11)
+var pares = numeros.filtre(n => n % 2 == 0)
+escreva("Pares:", pares)
+escreva("Quadrados:", pares.mapeie(n => n ** 2))
+escreva("Soma:", pares.soma())

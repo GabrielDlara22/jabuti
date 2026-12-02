@@ -1,0 +1,14 @@
+# Torre de Hanói 🗼 — recursão clássica
+
+var movimentos = 0
+
+funcao hanoi(n, origem, destino, auxiliar) {
+  se n == 0 { retorne }
+  hanoi(n - 1, origem, auxiliar, destino)
+  movimentos += 1
+  se n >= 3 { escreva("Mover disco {n}: {origem} → {destino}") }
+  hanoi(n - 1, auxiliar, destino, origem)
+}
+
+hanoi(6, "A", "C", "B")
+escreva("Total de movimentos: {movimentos} (fórmula: 2^n - 1 = {2 ** 6 - 1})")

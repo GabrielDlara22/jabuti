@@ -1,0 +1,14 @@
+# 🌸 Mandala de círculos
+
+fundo("#140a1f")
+espessura(1.5)
+
+para i de 0 ate 35 {
+  cor(arcoiris(i * 2.5))
+  circulo(110)
+  direita(10)
+}
+cor("#ffffff")
+espessura(4)
+circulo(6)
+escreva("Mandala com 36 círculos 🌸")

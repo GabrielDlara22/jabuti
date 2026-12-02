@@ -1,0 +1,32 @@
+# Dicionários: contando palavras de um texto 📊
+
+var texto = "o rato roeu a roupa do rei de roma e o rei ficou bravo com o rato"
+
+var contagem = {}
+para palavra em divida(texto) {
+  se contem(contagem, palavra) { contagem[palavra] += 1 }
+  senao { contagem[palavra] = 1 }
+}
+
+var ranking = chaves(contagem)
+  .ordene(p => -contagem[p])
+  .fatie(0, 5)
+
+escreva("Top 5 palavras:")
+para p, posicao em ranking {
+  var barra = "█" * (contagem[p] * 4)
+  escreva("{posicao + 1}. {p}  {barra} {contagem[p]}")
+}
+
+# Dicionários aninhados
+var loja = {
+  produtos: [
+    { nome: "Teclado", preco: 250, estoque: 3 },
+    { nome: "Mouse", preco: 90, estoque: 0 },
+    { nome: "Monitor", preco: 1200, estoque: 5 },
+  ]
+}
+var disponiveis = loja.produtos.filtre(p => p.estoque > 0)
+var total = disponiveis.reduza((acc, p) => acc + p.preco * p.estoque, 0)
+escreva("Disponíveis:", disponiveis.mapeie(p => p.nome))
+escreva("Valor em estoque: R$ {total}")

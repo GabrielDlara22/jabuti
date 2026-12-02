@@ -1,0 +1,30 @@
+# ❄️ Floco de neve de Koch — um fractal de perímetro infinito
+
+fundo("#0a1628")
+cor("#a5d8ff")
+espessura(1.5)
+
+funcao koch(tamanho, nivel) {
+  se nivel == 0 {
+    frente(tamanho)
+    retorne
+  }
+  var t = tamanho / 3
+  koch(t, nivel - 1)
+  esquerda(60)
+  koch(t, nivel - 1)
+  direita(120)
+  koch(t, nivel - 1)
+  esquerda(60)
+  koch(t, nivel - 1)
+}
+
+levante()
+va(-210, 120)
+abaixe()
+direita(90)
+para lado de 1 ate 3 {
+  koch(420, 4)
+  direita(120)
+}
+escreva("Floco de Koch nível 4: {3 * 4 ** 4} segmentos")

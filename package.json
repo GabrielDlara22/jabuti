@@ -1,0 +1,16 @@
+{
+  "name": "jabuti",
+  "version": "1.0.0",
+  "description": "Uma linguagem de programação em português: lexer, parser, interpretador, tartaruga gráfica e playground. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "jabuti": "bin/jabuti.js" },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "repl": "node bin/jabuti.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["programming-language", "interpreter", "parser", "portuguese", "turtle-graphics", "compiler"]
+}
